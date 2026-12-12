@@ -25,7 +25,7 @@ flowchart TD
     A --> G3[Gate 3: Groundedness & Hallucination Score]
     A --> G4[Gate 4: Latency & Concurrency Stress Metrics]
     G1 & G2 & G3 & G4 --> REP[Go / No-Go Curatorship Report]
-
+```
 Key Architectural Decisions
 Hybrid Evaluation (Deterministic Regex/Rules + LLM Judge): Security and PII leaks are checked first via deterministic pattern matching (fast, zero-cost, 100% reproducible), while semantic groundedness is scored using a rubric-constrained evaluator model.
 
