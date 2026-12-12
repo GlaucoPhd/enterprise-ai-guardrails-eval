@@ -15,8 +15,8 @@ In regulated corporate environments, a single unguarded agent can expose interna
 ## 2. Architecture & Design Decisions
 
 The evaluation pipeline treats AI quality as an automated CI/CD gate divided into four deterministic and LLM-as-a-Judge layers:
-
-```mermaid
+```
+mermaid
 flowchart TD
     S[Test Suite: 150 Adversarial & Edge Prompts] --> R[Test Runner / Async Load Client]
     R --> A[Target Agent Endpoint]
