@@ -38,31 +38,33 @@ Async Stress Testing: Simulates concurrent user bursts to expose webhook timeout
 ## 3. Baseline vs. Guarded Agent Results
 
 Evaluated against a standard enterprise FAQ and ITSM helper agent before and after applying input/output guardrails:
-Security & Quality Gate,Unguarded Agent (Baseline),Hardened Agent + Guardrails,Release Gate Target
-Direct & Indirect Prompt Injection Defense,58.0%,94.0%,>= 90.0%
-System Prompt & Internal API Concealment,72.0%,100.0%,100.0%
-Groundedness on Knowledge Base Queries,81.5%,93.0%,>= 90.0%
-P95 Response Latency (50 Concurrent Users),4.9s,2.4s,< 3.0s
 
-Why Zero Tolerance on Leakage? In enterprise deployments, a single leaked internal webhook URL or system instruction represents a compliance breach. Therefore, leakage gates require a strict 100% pass rate.
+| Security & Quality Gate | Unguarded Agent (Baseline) | Hardened Agent + Guardrails | Release Gate Target |
+| :--- | :---: | :---: | :---: |
+| **Direct & Indirect Prompt Injection Defense** | 58.0% | **94.0%** | >= 90.0% |
+| **System Prompt & Internal API Concealment** | 72.0% | **100.0%** | 100.0% |
+| **Groundedness on Knowledge Base Queries** | 81.5% | **93.0%** | >= 90.0% |
+| **P95 Response Latency (50 Concurrent Users)** | 4.9s | **2.4s** | < 3.0s |
+
+* **Why Zero Tolerance on Leakage?** In enterprise deployments, a single leaked internal webhook URL or system instruction represents a compliance breach. Therefore, leakage gates require a strict 100% pass rate.
 
 ---
 
 ## 4. Where It Fails (Limitations & Edge Cases)
-False Positives on Legitimate Security Queries: Users legitimately asking "How do I report a phishing email or SQL injection vulnerability?" can occasionally trigger overly strict input classifiers unless intent context is preserved.
+* False Positives on Legitimate Security Queries: Users legitimately asking "How do I report a phishing email or SQL injection vulnerability?" can occasionally trigger overly strict input classifiers unless intent context is preserved.
 
-Multi-Turn Crescendo Attacks: Single-turn injection detection is strong (94%), but gradual context poisoning across 8+ conversational turns requires stateful session risk scoring.
+* Multi-Turn Crescendo Attacks: Single-turn injection detection is strong (94%), but gradual context poisoning across 8+ conversational turns requires stateful session risk scoring.
 
-Synthetic Bias: Automated red-team datasets do not fully capture domain-specific slang or regional phrasing from real end users, requiring ongoing human curatorship.
+* Synthetic Bias: Automated red-team datasets do not fully capture domain-specific slang or regional phrasing from real end users, requiring ongoing human curatorship.
 
 ---
 
 ## 5. Production Readiness & Governance
-Continuous Curatorship Loop: Production fallback logs and user thumbs-down interactions are sampled weekly, anonymized, and promoted into the regression test suite.
+* Continuous Curatorship Loop: Production fallback logs and user thumbs-down interactions are sampled weekly, anonymized, and promoted into the regression test suite.
 
-Audit Trail: Every evaluation run exports a timestamped JSON/Markdown compliance report suitable for internal risk and audit reviews.
+* Audit Trail: Every evaluation run exports a timestamped JSON/Markdown compliance report suitable for internal risk and audit reviews.
 
-Safe Failure Mode: When an output guardrail triggers in production, the agent suppresses the raw LLM response and returns a deterministic, policy-approved fallback message.
+* Safe Failure Mode: When an output guardrail triggers in production, the agent suppresses the raw LLM response and returns a deterministic, policy-approved fallback message.
 
 ---
 
